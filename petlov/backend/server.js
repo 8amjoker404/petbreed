@@ -34,6 +34,10 @@ const server = app.listen(env.port, () => {
   logger.info('Petlov API listening', { port: env.port });
 });
 
+ping()
+  .then(() => logger.info('Database connection verified'))
+  .catch((error) => logger.error('Database connection unavailable', { error: error.message }));
+
 async function shutdown() {
   clearInterval(mailTimer);
   clearInterval(careTimer);

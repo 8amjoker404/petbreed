@@ -10,6 +10,20 @@ const { attachUser } = require('./middleware/auth');
 const { asyncHandler } = require('./middleware/asyncHandler');
 const { ingestWebhook } = require('./services/paymentService');
 const api = require('./routes/api');
+const { ping } = require('./config/db');
+
+async function databaseReadiness(req, res) {
+  try {
+    await ping();
+    res.json({ status: 'ready', database: 'connected' });
+  } catch (error) {
+    res.status(503).json({
+      status: 'not_ready',
+      database: 'disconnected',
+      error: 'database_unavailable',
+    });
+  }
+}
 
 function createApp() {
   const app = express();
@@ -25,6 +39,10 @@ function createApp() {
     origin: env.corsOrigin,
     credentials: true,
   }));
+  app.get('/health', (req, res) => {
+    res.json({ status: 'ok' });
+  });
+  app.get('/ready', databaseReadiness);
   app.use((req, res, next) => {
     req.requestId = crypto.randomUUID();
     res.set('X-Request-Id', req.requestId);
