@@ -1,0 +1,25 @@
+CREATE TABLE animal_delivery_routes (
+ id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ origin_country CHAR(2) NOT NULL,
+ origin_region VARCHAR(120) NOT NULL DEFAULT '',
+ origin_city VARCHAR(120) NOT NULL,
+ destination_country CHAR(2) NOT NULL,
+ destination_region VARCHAR(120) NOT NULL DEFAULT '',
+ destination_city VARCHAR(120) NOT NULL,
+ species_id BIGINT UNSIGNED NOT NULL,
+ currency_code CHAR(3) NOT NULL,
+ distance_km INT UNSIGNED NOT NULL,
+ max_weight_grams INT UNSIGNED NOT NULL,
+ base_minor BIGINT UNSIGNED NOT NULL,
+ per_km_minor BIGINT UNSIGNED NOT NULL,
+ per_kg_minor BIGINT UNSIGNED NOT NULL,
+ active TINYINT(1) NOT NULL DEFAULT 0,
+ updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+ UNIQUE KEY uq_animal_route (origin_country,origin_region,origin_city,destination_country,destination_region,destination_city,species_id,currency_code),
+ FOREIGN KEY (origin_country) REFERENCES countries(code),
+ FOREIGN KEY (destination_country) REFERENCES countries(code),
+ FOREIGN KEY (currency_code) REFERENCES currencies(code)
+) ENGINE=InnoDB;
+ALTER TABLE orders ADD COLUMN animal_delivery_mode VARCHAR(16) NOT NULL DEFAULT 'collection',
+ ADD COLUMN animal_delivery_minor BIGINT UNSIGNED NOT NULL DEFAULT 0,
+ ADD COLUMN animal_delivery_quote JSON NULL;

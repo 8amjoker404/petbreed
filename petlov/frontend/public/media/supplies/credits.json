@@ -1,0 +1,37 @@
+{
+  "dog-food": {
+    "src": "/media/supplies/dog-food.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Before_and_after_the_run,_dogs_get_kibble_soaked_in_hot_water._(8ad5eba1-1dd8-b71c-07ac-69812134ef6e).jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "author": "NPS Photo"
+  },
+  "hutch": {
+    "src": "/media/supplies/hutch.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bigger_hutch.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "Chmee2"
+  },
+  "litter-refill": {
+    "src": "/media/supplies/litter-refill.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fresh_cat_litter.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "CambridgeBayWeather"
+  },
+  "litter": {
+    "src": "/media/supplies/litter.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Modkat_Cat_Litter_Box_White_by_Modko.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "ModProducts LLC."
+  },
+  "lead": {
+    "src": "/media/supplies/lead.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:PPD-Leash-PinkGreenStripes.jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "author": "Schizek at English Wikipedia"
+  }
+}

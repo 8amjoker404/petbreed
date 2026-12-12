@@ -1,0 +1,1 @@
+ALTER TABLE sessions ADD COLUMN portal VARCHAR(16) NOT NULL DEFAULT 'customer';

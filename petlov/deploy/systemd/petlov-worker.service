@@ -1,0 +1,30 @@
+[Unit]
+Description=Petlov worker
+After=network-online.target docker.service petlov-api.service
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=petlov
+Group=petlov
+WorkingDirectory=/srv/petlov/backend
+EnvironmentFile=/srv/petlov/backend/.env
+ExecStart=/usr/bin/node /srv/petlov/backend/src/workers/index.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+KillSignal=SIGTERM
+LimitNOFILE=65535
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/petlov/backend/uploads
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=petlov-worker
+
+[Install]
+WantedBy=multi-user.target

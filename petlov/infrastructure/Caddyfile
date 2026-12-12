@@ -1,0 +1,25 @@
+# Install: sudo cp infrastructure/Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy
+www.petlov.store {
+	redir https://petlov.store{uri} permanent
+}
+
+petlov.store {
+	encode gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8077
+	}
+
+	handle {
+		root * /srv/petlov/frontend/dist
+		try_files {path} /index.html
+		file_server
+	}
+}

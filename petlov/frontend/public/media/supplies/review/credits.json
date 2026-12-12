@@ -1,0 +1,101 @@
+{
+  "bird-feeder": {
+    "file": "bird-feeder.jpg",
+    "query": "bird seed feeder",
+    "title": "Cardinal on feeder (1 of 1)",
+    "source": "https://www.flickr.com/photos/91349006@N05/30956183137",
+    "license": "by-sa",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "author": "beaucon",
+    "provider": "flickr",
+    "bytes": 86473
+  },
+  "bird-perch": {
+    "file": "bird-perch.jpg",
+    "query": "wooden bird perch",
+    "title": "A Perch of Birds (1880) by Hector Giacomelli (1822-1904). Digitally enhanced from our own original plate.",
+    "source": "https://www.flickr.com/photos/153584064@N07/42663976114",
+    "license": "by",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "author": "Free Public Domain Illustrations by rawpixel",
+    "provider": "flickr",
+    "bytes": 21599
+  },
+  "water-bottle": {
+    "file": "water-bottle.jpg",
+    "query": "rodent water bottle",
+    "title": "File:The drinker for.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File%3AThe_drinker_for.JPG",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Pogrebnoj-Alexandroff",
+    "provider": "wikimedia",
+    "bytes": 295468
+  },
+  "poultry-drinker": {
+    "file": "poultry-drinker.jpg",
+    "query": "poultry drinker",
+    "title": "File:Week old chick drinking water in Kenya.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AWeek_old_chick_drinking_water_in_Kenya.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "<a href=\"//commons.wikimedia.org/wiki/User:Yganyana\" title=\"User:Yganyana\">Yganyana</a>",
+    "provider": "wikimedia",
+    "bytes": 426996
+  },
+  "nest-box": {
+    "file": "nest-box.jpg",
+    "query": "chicken nest box",
+    "title": "Brooder and nest boxes",
+    "source": "https://www.flickr.com/photos/29278394@N00/8103318366",
+    "license": "by",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "author": "normanack",
+    "provider": "flickr",
+    "bytes": 101841
+  },
+  "reptile-hide": {
+    "file": "reptile-hide.jpg",
+    "query": "reptile hide cave",
+    "title": "Frog in Cave",
+    "source": "https://www.flickr.com/photos/151732499@N04/24053272458",
+    "license": "cc0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "JohannPiber",
+    "provider": "flickr",
+    "bytes": 49078
+  },
+  "dog-bowl": {
+    "file": "dog-bowl.jpg",
+    "query": "stainless steel dog bowl",
+    "title": "dogbowl-header01-by-G.E.Sattler",
+    "source": "https://www.flickr.com/photos/9512074@N02/1255038909",
+    "license": "by",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "author": "G & A Sattler",
+    "provider": "flickr",
+    "bytes": 6915
+  },
+  "cat-bowl": {
+    "file": "cat-bowl.jpg",
+    "query": "ceramic cat food bowl",
+    "title": "Cat Bowls",
+    "source": "https://www.flickr.com/photos/67113020@N00/5881705510",
+    "license": "by",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "author": "Jay Shouldol",
+    "provider": "flickr",
+    "bytes": 35582
+  },
+  "fish-food": {
+    "file": "fish-food.jpg",
+    "query": "fish food flakes container",
+    "title": "A white oval platter filled with a whole steamed fish, garnished with fresh cilantro, thin slices of lemon, and chopped green onion. The fish is surrounded by a rich, spicy sauce containing red chili flakes and herbs. In the background, a small plate with a serving of fried rice and seafood can be seen, along with a bowl of soup and a pair of chopsticks. The setting features a blue table surface.",
+    "source": "https://wordpress.org/photos/photo/3068afd623/",
+    "license": "cc0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Faisal Ahammad",
+    "provider": "wordpress",
+    "bytes": 46919
+  }
+}

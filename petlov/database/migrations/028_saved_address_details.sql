@@ -1,0 +1,2 @@
+ALTER TABLE user_addresses ADD COLUMN recipient VARCHAR(80) NULL,
+ ADD COLUMN phone VARCHAR(24) NULL;

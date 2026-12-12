@@ -1,0 +1,47 @@
+# Local infrastructure for Petlov.
+# Host Redis 6379 is left untouched; Petlov Redis is published on 6380.
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: petlov-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-petlov_root_dev}
+      MYSQL_DATABASE: petlov
+      MYSQL_USER: petlov
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-petlov_dev_password}
+    ports:
+      - "3306:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    volumes:
+      - petlov_mysql:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+    container_name: petlov-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - petlov_redis:/data
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    container_name: petlov-mailpit
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  petlov_mysql:
+  petlov_redis:

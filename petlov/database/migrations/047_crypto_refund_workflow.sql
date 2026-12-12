@@ -1,0 +1,36 @@
+CREATE TABLE crypto_refund_requests (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ public_id CHAR(36) NOT NULL UNIQUE,
+ order_id BIGINT UNSIGNED NOT NULL UNIQUE,
+ intent_id BIGINT UNSIGNED NOT NULL,
+ status VARCHAR(32) NOT NULL DEFAULT 'awaiting_wallet',
+ asset_code VARCHAR(16) NOT NULL,
+ network_code VARCHAR(32) NOT NULL,
+ amount_minor BIGINT NOT NULL,
+ crypto_amount DECIMAL(36,18) NOT NULL,
+ currency_code CHAR(3) NOT NULL,
+ original_address VARCHAR(180) NULL,
+ destination_address VARCHAR(180) NULL,
+ revision INT UNSIGNED NOT NULL DEFAULT 0,
+ note VARCHAR(500) NULL,
+ tx_reference VARCHAR(180) CHARACTER SET ascii COLLATE ascii_bin NULL,
+ approved_at DATETIME(3) NULL,
+ sent_at DATETIME(3) NULL,
+ completed_at DATETIME(3) NULL,
+ created_at DATETIME(3) DEFAULT CURRENT_TIMESTAMP(3),
+ updated_at DATETIME(3) DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+ UNIQUE KEY uq_refund_tx(network_code,tx_reference),
+ FOREIGN KEY(order_id) REFERENCES orders(id),
+ FOREIGN KEY(intent_id) REFERENCES payment_intents(id)
+) ENGINE=InnoDB;
+CREATE TABLE crypto_refund_events (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ request_id BIGINT UNSIGNED NOT NULL,
+ actor_user_id BIGINT UNSIGNED NULL,
+ action VARCHAR(40) NOT NULL,
+ note VARCHAR(500) NULL,
+ previous_address VARCHAR(180) NULL,
+ destination_address VARCHAR(180) NULL,
+ created_at DATETIME(3) DEFAULT CURRENT_TIMESTAMP(3),
+ FOREIGN KEY(request_id) REFERENCES crypto_refund_requests(id)
+) ENGINE=InnoDB;

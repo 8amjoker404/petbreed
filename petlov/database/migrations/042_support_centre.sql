@@ -1,0 +1,1 @@
+ALTER TABLE support_tickets ADD COLUMN category VARCHAR(32) NOT NULL DEFAULT 'other', ADD COLUMN order_id BIGINT UNSIGNED NULL, ADD CONSTRAINT fk_support_order FOREIGN KEY(order_id) REFERENCES orders(id), ADD INDEX idx_support_owner(user_id,updated_at);

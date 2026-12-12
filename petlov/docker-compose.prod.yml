@@ -1,0 +1,40 @@
+# VPS data plane. Binds only to loopback. No Mailpit.
+services:
+  mysql:
+    # MariaDB on older VPS CPUs (MySQL 8.4/new 8.0 images need x86-64-v2).
+    image: mariadb:10.11
+    container_name: petlov-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: petlov
+      MYSQL_USER: petlov
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD}
+    ports:
+      # orbital-mysql already owns host 3306 on this VPS.
+      - "127.0.0.1:3307:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    volumes:
+      - petlov_mysql:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+    container_name: petlov-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6380:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - petlov_redis:/data
+
+volumes:
+  petlov_mysql:
+  petlov_redis:
