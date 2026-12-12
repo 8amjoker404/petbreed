@@ -1,6 +1,6 @@
 -- MySQL dump 10.13  Distrib 8.4.11, for Linux (aarch64)
 --
--- Host: localhost    Database: petlov
+-- Host: localhost    Database: copuscdi_pet
 -- ------------------------------------------------------
 -- Server version	8.4.11
 
@@ -16,12 +16,13 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --
--- Current Database: `petlov`
+-- Current Database: `copuscdi_pet`
 --
 
-CREATE DATABASE /*!32312 IF NOT EXISTS*/ `petlov` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+-- Import this file into the database selected in phpMyAdmin.
+-- The CREATE DATABASE and USE statements are intentionally omitted so this dump
+-- does not require permission to create or switch databases on shared hosting.
 
-USE `petlov`;
 
 --
 -- Table structure for table `adoption_agreements`

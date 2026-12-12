@@ -1,7 +1,7 @@
 const { env } = require('./src/config/env');
 const { createApp } = require('./src/app');
 const logger = require('./src/utils/logger');
-const { pool } = require('./src/config/db');
+const { pool, ping, query } = require('./src/config/db');
 
 const { startPaymentMonitor } = require('./src/services/paymentMonitor');
 const { dispatchCareReminders } = require('./src/services/animalCareService');
@@ -9,7 +9,6 @@ const { settleDueRefunds } = require('./src/services/refundWorkflow');
 const {dispatchCommerceReminders}=require('./src/services/commerceReminders');
 const {deliverOutboxBatch}=require('./src/services/notificationService');
 const {trackTask}=require('./src/services/serviceStatus');
-const {query}=require('./src/config/db');
 async function beatWorker(name){
   await query(`INSERT INTO worker_heartbeats (worker_name, beat_at) VALUES (?, CURRENT_TIMESTAMP(3)) ON DUPLICATE KEY UPDATE beat_at = CURRENT_TIMESTAMP(3)`,[name]);
 }

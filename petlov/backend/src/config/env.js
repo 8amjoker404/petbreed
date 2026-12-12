@@ -30,7 +30,10 @@ const env = {
   redisUrl: process.env.REDIS_URL || '',
   appUrl: process.env.APP_URL || 'http://127.0.0.1:5177',
   apiPublicUrl: process.env.API_PUBLIC_URL || 'http://127.0.0.1:8077',
-  corsOrigin: process.env.CORS_ORIGIN || 'http://127.0.0.1:5177',
+  corsOrigin: (process.env.CORS_ORIGIN || 'http://127.0.0.1:5177')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
   jwtAccessSecret: required('JWT_ACCESS_SECRET'),
   jwtRefreshSecret: required('JWT_REFRESH_SECRET'),
   accessTtl: Number(process.env.ACCESS_TOKEN_TTL_SECONDS || 900),

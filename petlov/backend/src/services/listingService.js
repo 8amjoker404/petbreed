@@ -151,7 +151,7 @@ async function mediaFor(listingIds) {
       id: row.id,
       mimeType: row.mime_type,
       kind: row.kind,
-      url: `/api/v1/media/listings/${row.id}`,
+      url: `${env.apiPublicUrl.replace(/\/$/, '')}/api/v1/media/listings/${row.id}`,
     });
     map.set(row.listing_id, list);
   }
