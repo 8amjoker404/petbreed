@@ -136,7 +136,7 @@ function presentListing(row, media) {
 async function mediaFor(listingIds) {
   if (!listingIds.length) return new Map();
   const rows = await query(
-    `SELECT l.public_id AS listing_id, m.id, m.mime_type, m.kind, m.sort_order
+    `SELECT l.public_id AS listing_id, m.id, m.mime_type, m.kind, m.sort_order, m.storage_key
      FROM animal_listing_media m
      JOIN animal_listings l ON l.id = m.listing_id
      WHERE l.public_id IN (${listingIds.map(() => '?').join(',')})
@@ -151,7 +151,9 @@ async function mediaFor(listingIds) {
       id: row.id,
       mimeType: row.mime_type,
       kind: row.kind,
-      url: `${env.apiPublicUrl.replace(/\/$/, '')}/api/v1/media/listings/${row.id}`,
+      url: /^catalogue\/[\w-]+\.(?:jpg|png)$/i.test(row.storage_key)
+        ? `/media/${row.storage_key}`
+        : `${env.apiPublicUrl.replace(/\/$/, '')}/api/v1/media/listings/${row.id}`,
     });
     map.set(row.listing_id, list);
   }

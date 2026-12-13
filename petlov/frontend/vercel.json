@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/v1/catalogue/media", "destination": "https://api.pet.c0de8.space/api/v1/catalogue/media" },
+    { "source": "/((?!api/|media/|assets/).*)", "destination": "/index.html" }
+  ]
+}
