@@ -5,6 +5,7 @@ import { SiteLayout } from '../layouts/SiteLayout';
 import { NavigationScroll } from './NavigationScroll';
 import { SectionLoader } from '../components/ui';
 
+const Donations = lazy(() => import('../pages/Donations'));
 const HomePage = lazy(() => import('../pages/HomePage').then((m) => ({ default: m.HomePage })));
 const AnimalsPage = lazy(() => import('../pages/CatalogPages').then((m) => ({ default: m.AnimalsPage })));
 const AnimalPage = lazy(() => import('../pages/CatalogPages').then((m) => ({ default: m.AnimalPage })));
@@ -48,6 +49,7 @@ export const router = createBrowserRouter([{ element: <NavigationScroll />, chil
       { index: true, element: <HomePage /> },
       { path: 'animals', element: <AnimalsPage /> },
       { path: 'animals/:id', element: <AnimalPage /> },
+      { path: 'donate/:id?', element: <Donations /> },
       { path: 'shop', element: <ShopPage /> },
       { path: 'shop/:slug', element: <ProductPage /> },
       { path: 'species', element: <SpeciesIndexPage /> },

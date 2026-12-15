@@ -41,6 +41,7 @@ export function SiteLayout() {
           <nav className="primary" aria-label="Primary">
             <button type="button" aria-expanded={menu === 'explore'} onClick={() => setMenu(menu === 'explore' ? null : 'explore')}>Explore animals</button>
             <NavLink to="/shop" onClick={() => setMenu(null)}>Shop</NavLink>
+            <NavLink to="/donate" onClick={() => setMenu(null)}>Donate</NavLink>
             <button type="button" aria-expanded={menu === 'care'} onClick={() => setMenu(menu === 'care' ? null : 'care')}>Care & services</button>
             <NavLink to="/adoption" onClick={() => setMenu(null)}>Adoption</NavLink>
           </nav>
@@ -82,6 +83,7 @@ export function SiteLayout() {
           <div className="nav-sheet-inner">
             <Link to="/animals" onClick={() => setMenu(null)}>Explore animals</Link>
             <Link to="/shop" onClick={() => setMenu(null)}>Shop</Link>
+            <Link to="/donate" onClick={() => setMenu(null)}>Donate</Link>
             <Link to="/services" onClick={() => setMenu(null)}>Care and services</Link>
             <Link to="/adoption" onClick={() => setMenu(null)}>Adoption</Link>
             <Link to="/search" onClick={() => setMenu(null)}>Search</Link>
@@ -104,6 +106,7 @@ export function SiteLayout() {
           <nav className="footer-links" aria-label="Footer">
             <Link to="/animals">Animals</Link>
             <Link to="/shop">Shop</Link>
+            <Link to="/donate">Donate</Link>
             <Link to="/services">Services</Link>
             <Link to="/adoption">Adoption</Link>
             <Link to="/help">Help</Link>

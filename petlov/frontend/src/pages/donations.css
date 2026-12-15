@@ -1,0 +1,31 @@
+.funds{max-width:1200px;margin:auto;padding:clamp(24px,5vw,72px) 5%;color:#203e53;overflow-wrap:anywhere}
+.funds h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.06;letter-spacing:-.045em;max-width:19em;margin:16px 0 30px}
+.funds h2{font-size:1.55rem;line-height:1.2;margin:0}
+.funds p{line-height:1.6;white-space:pre-line;margin:0 0 12px}
+.funds small{color:#45697e;font-weight:600}
+.funds .fund-notice{padding:12px 18px;background:#e5f2fa;border-radius:14px}
+.fund-grid,.fund-detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:24px;margin-top:26px}
+.fund-card,.fund-form,.fund-history{border:1px solid #dbe6ed;background:white;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px #203e5308}
+.fund-card{display:flex;flex-direction:column}
+.fund-card>div,.fund-form,.fund-history{padding:22px;display:flex;flex-direction:column;gap:14px}
+.fund-card>div{flex:1}
+.fund-card p{flex:1}
+.fund-card img,.fund-detail img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.fund-total,.fund-history article{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.funds progress{width:100%;height:10px;border:none;border-radius:20px;overflow:hidden;accent-color:#477e91}
+.funds progress::-webkit-progress-bar{background:#e4eef4}
+.funds progress::-webkit-progress-value{background:#477e91}
+.fund-detail{align-items:start;gap:clamp(24px,5vw,64px)}
+.fund-detail img{border-radius:22px;margin-bottom:20px}
+.fund-detail p,.fund-detail progress{margin:14px 0}
+.fund-form label{display:grid;gap:6px;font-weight:600}
+.fund-form :is(input,select,textarea),.fund-picks button{width:100%;min-width:0;background:#f7fafc;border:1px solid #c6d7e2;border-radius:12px;padding:12px;color:#203e53;font:inherit;font-weight:400}
+.fund-picks{display:flex;gap:6px}
+.fund-picks button{cursor:pointer;padding:12px 4px}
+.fund-picks button[aria-pressed=true]{background:#203e53;color:white}
+.fund-history{margin-top:34px}
+.fund-history article{border-top:1px solid #dbe6ed;padding-top:16px}
+.fund-desk{padding:20px 0;width:100%}
+.fund-desk .fund-form{max-width:640px}
+.fund-desk .fund-grid{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+.funds [role=alert]{color:#982f24}

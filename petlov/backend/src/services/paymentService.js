@@ -173,6 +173,12 @@ async function quoteForOrder(user, intentPublicId, { assetCode, networkCode }) {
   });
 }
 
+function payable(order) {
+  return order.fundraiser_id
+    ? { code: `donations:${order.fundraiser_id}`, name: 'Pet fundraiser funds' }
+    : { code: `seller_payable:${order.id}`, name: 'Seller payable' };
+}
+
 async function recordLedger(connection, intent, order, status, cryptoReceived, cryptoExpected) {
   const currency = intent.currency_code;
   const fee = BigInt(order.fee_minor)+BigInt(order.buyer_service_fee_minor||0)+BigInt(order.regional_checkout_fee_minor||0);
@@ -196,7 +202,7 @@ async function recordLedger(connection, intent, order, status, cryptoReceived, c
     { code: 'platform_clearing', name: 'Payment clearing', accountType: 'asset', currency, direction: 'debit', amountMinor: total },
   ];
   if (sellerNet > 0n) {
-    entries.push({ code: `seller_payable:${order.id}`, name: 'Seller payable', accountType: 'liability', currency, direction: 'credit', amountMinor: sellerNet });
+    entries.push({ ...payable(order), accountType: 'liability', currency, direction: 'credit', amountMinor: sellerNet });
   }
   if (fee > 0n) {
     entries.push({ code: 'platform_fee_income', name: 'Platform fee income', accountType: 'income', currency, direction: 'credit', amountMinor: fee });
@@ -270,7 +276,7 @@ async function applyVerifiedEvent(event) {
       return { status: 'late', intentId: intent.public_id };
     }
     await exec(connection, 'UPDATE payment_intents SET status = ? WHERE id = ?', [next, intent.id]);
-    const orders = await exec(connection, 'SELECT * FROM orders WHERE id = ? FOR UPDATE', [intent.order_id]);
+    const orders = await exec(connection, 'SELECT o.*, d.fundraiser_id FROM orders o LEFT JOIN pet_donations d ON d.order_id=o.id WHERE o.id=? FOR UPDATE', [intent.order_id]);
     const order = orders[0];
     if (next === 'confirmed') {
       await exec(connection, `UPDATE orders SET status = 'paid' WHERE id = ? AND status = 'pending_payment'`, [order.id]);
@@ -279,6 +285,15 @@ async function applyVerifiedEvent(event) {
         `INSERT INTO order_status_history (order_id, from_status, to_status, note) VALUES (?, 'pending_payment', 'paid', 'Payment confirmed')`,
         [order.id],
       );
+      if (order.fundraiser_id) {
+        await recordLedger(connection, intent, order, 'confirmed', received, expected);
+        await notify(connection, {
+          userId: order.user_id, kind:'payment_received', title:'Donation confirmed',
+          body: intent.provider_code === 'sandbox' ? 'Test donation recorded. No funds were transferred.' : 'Thank you for your donation. Your payment has been confirmed.',
+          data: { donationPayment: intent.public_id }, dedupeKey: `payment:${intent.public_id}`,
+        });
+        return { status: next, intentId: intent.public_id };
+      }
       await exec(
         connection,
         `INSERT INTO shipments (seller_order_id, status)
@@ -349,8 +364,8 @@ async function applyVerifiedEvent(event) {
         userId: order.user_id,
         kind: 'payment_received',
         title: 'Payment is short',
-        body: 'The amount received is less than the quoted amount. The order is not confirmed.',
-        data:{orderId:order.public_id},
+        body: order.fundraiser_id ? 'Your donation payment is below the quoted amount. Contact support before sending more.' : 'The amount received is less than the quoted amount. The order is not confirmed.',
+        data: order.fundraiser_id ? {donationPayment:intent.public_id} : {orderId:order.public_id},
         dedupeKey: `underpay:${intent.public_id}`,
       });
     } else if (next === 'overpaid') {
@@ -401,6 +416,7 @@ async function paymentView(user, intentPublicId) {
   const rows = await query(
     `SELECT i.public_id, i.status, i.amount_minor, i.currency_code, i.method_code, i.expires_at,
             i.checkout_url, i.provider_fee_minor, o.user_id, o.public_id AS order_id,
+            (SELECT f.name FROM pet_donations d JOIN pet_fundraisers f ON f.id=d.fundraiser_id WHERE d.order_id=o.id) AS donation,
             o.subtotal_minor, o.shipping_minor, o.tax_minor, o.buyer_service_fee_minor, o.buyer_service_fee_bps,
             o.regional_checkout_fee_minor, o.regional_checkout_fee_bps, o.total_minor
      FROM payment_intents i JOIN orders o ON o.id = i.order_id
@@ -419,6 +435,7 @@ async function paymentView(user, intentPublicId) {
   return {
     id: rows[0].public_id,
     orderId: rows[0].order_id,
+    donation: rows[0].donation,
     status: rows[0].status,
     amount: String(rows[0].amount_minor),
     currency: rows[0].currency_code,
@@ -562,15 +579,14 @@ async function createRefundRecord(actor, intentPublicId, amountMinor, reason) {
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [publicId, intent.id, amountMinor.toString(), intent.currency_code, remote.status === 'submitted' ? 'submitted' : 'provider_unavailable', reason, remote.providerReference],
     );
-    const orders = await exec(connection, 'SELECT * FROM orders WHERE id = ?', [intent.order_id]);
+    const orders = await exec(connection, 'SELECT o.*, d.fundraiser_id FROM orders o LEFT JOIN pet_donations d ON d.order_id=o.id WHERE o.id=?', [intent.order_id]);
     await post(connection, {
       description: `Refund allocation for order ${orders[0].public_id}`,
       referenceType: 'payment_refund',
       referenceId: publicId,
       entries: [
         {
-          code: `seller_payable:${orders[0].id}`,
-          name: 'Seller payable',
+          ...payable(orders[0]),
           accountType: 'liability',
           currency: intent.currency_code,
           direction: 'debit',
@@ -632,7 +648,7 @@ async function expireStalePayments() {
       if (!intents.length || !['requires_payment', 'pending', 'underpaid'].includes(intents[0].status)) return;
       const intent = intents[0];
       await exec(connection, `UPDATE payment_intents SET status = 'expired' WHERE id = ?`, [intent.id]);
-      const orders = await exec(connection, 'SELECT * FROM orders WHERE id = ? FOR UPDATE', [intent.order_id]);
+      const orders = await exec(connection, 'SELECT o.*, d.fundraiser_id FROM orders o LEFT JOIN pet_donations d ON d.order_id=o.id WHERE o.id=? FOR UPDATE', [intent.order_id]);
       const order = orders[0];
       if (order && order.status === 'pending_payment') {
         await exec(connection, `UPDATE orders SET status = 'cancelled' WHERE id = ?`, [order.id]);
@@ -664,7 +680,8 @@ async function expireStalePayments() {
           userId: order.user_id,
           kind: 'payment_expired',
           title: 'Payment window closed',
-          body: 'The payment window for your order closed before the provider confirmed it. The animal is available again if it was part of the order.',
+          data: order.fundraiser_id ? {donationPayment:intent.public_id} : undefined,
+          body: order.fundraiser_id ? 'Your donation quote expired before confirmation. Check the payment status before trying again.' : 'The payment window for your order closed before the provider confirmed it. The animal is available again if it was part of the order.',
           dedupeKey: `expired:${intent.public_id}`,
         });
       }

@@ -267,7 +267,7 @@ async function listForBuyer(user) {
               WHERE oi.order_id = o.id AND oi.item_type = 'product'
               ORDER BY oi.id, m.sort_order, m.id LIMIT 1) AS productPhoto
      FROM orders o
-     WHERE o.user_id = ?
+     WHERE o.user_id = ? AND NOT EXISTS (SELECT 1 FROM pet_donations d WHERE d.order_id=o.id)
      ORDER BY o.id DESC`,
     [user.id],
   );

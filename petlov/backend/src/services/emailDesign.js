@@ -7,6 +7,7 @@ function actionFor(kind,data={},title=''){
  if(data.ticketId)return ['View support request','/account/support'];
  if(kind==='order_received')return ['Manage sales','/account/seller?tab=sales'];
  if(kind==='seller_verification')return ['View verification','/account/seller?tab=verification'];
+ if(data.donationPayment)return ['View donation','/payments/'+segment(data.donationPayment)];
  if(data.orderId)return ['View order','/account/orders/'+segment(data.orderId)];
  if(kind.startsWith('listing_'))return /waiting for review/i.test(title)?['Review listings','/admin#listings']:['Manage listings','/account/seller?tab=listings'];
  if(kind==='ownership_transfer')return ['View my animals','/account/animals'];

@@ -7,11 +7,16 @@ async function dispatchCommerceReminders(){
   for(const candidate of rows)await withTransaction(async c=>{
    const [o]=await exec(c,'SELECT * FROM orders WHERE id=? FOR UPDATE',[candidate.id]);
    if(!o)return;
-   let key,title,body;
+   let key,title,body,donationPayment;
    if(kind==='payment_reminder'){
     if(o.status!=='pending_payment')return;
-    const [p]=await exec(c,"SELECT id FROM payment_intents WHERE order_id=? AND status IN ('requires_payment','pending','underpaid') AND expires_at>UTC_TIMESTAMP(3) LIMIT 1",[o.id]);if(!p)return;
+    const [p]=await exec(c,"SELECT i.id, i.public_id, d.fundraiser_id FROM payment_intents i LEFT JOIN pet_donations d ON d.order_id=i.order_id WHERE i.order_id=? AND i.status IN ('requires_payment','pending','underpaid') AND expires_at>UTC_TIMESTAMP(3) LIMIT 1",[o.id]);if(!p)return;
     key='payment-reminder:'+o.id;title='Your payment is still pending';body='Your order is awaiting payment. Sign in to check the current payment instructions and expiry time. If you have already paid, do not send another payment.';
+    if(p.fundraiser_id){
+      donationPayment=p.public_id;
+      title='Donation payment pending';
+      body='Your donation is awaiting payment. Check the quote and expiry time before paying. If you have already paid, do not send another payment.';
+    }
    }else{
     if(o.status!=='paid')return;
     const [r]=await exec(c,'SELECT status,revision FROM crypto_refund_requests WHERE order_id=?',[o.id]);
@@ -20,7 +25,7 @@ async function dispatchCommerceReminders(){
     key='refund-wallet-reminder:'+o.id+':'+(r?.revision||0);title='Your refund needs your receiving wallet';body='Please sign in to Loving Hearts Pet and provide your receiving wallet in the order refund section. Never send private keys or recovery phrases.';
    }
    const [prior]=await exec(c,'SELECT id FROM notification_outbox WHERE dedupe_key=?',[key]);if(prior)return;
-   await notify(c,{userId:o.user_id,kind,title,body,data:{orderId:o.public_id},dedupeKey:key,inApp:false});
+   await notify(c,{userId:o.user_id,kind,title,body,data:donationPayment?{donationPayment}:{orderId:o.public_id},dedupeKey:key,inApp:false});
   });
  }
 }
