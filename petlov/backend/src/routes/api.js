@@ -31,19 +31,27 @@ const { trialBalance } = require('../services/ledgerService');
 
 const router = express.Router();
 router.use('/admin',(req,res,next)=>{if(req.session&&req.session.portal!=='admin')return next(new AppError(403,'admin_session_required','Sign in to the administration portal.'));next()});
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 8 * 1024 * 1024 } });
 const donations = require('../services/donationService');
 router.get('/donations', asyncHandler(async (req,res) => res.json(await donations.campaigns())));
+router.get('/donation-photos/:driver/:filename', asyncHandler(async (req,res) => {
+  const {driver, filename} = req.params;
+  const photo = '/donation-photos/' + driver + '/' + filename;
+  if (!donations.isUpload(photo)) throw new AppError(404,'not_found','Photo not found.');
+  const buffer = await storage.readStored('donations/' + filename, driver);
+  res.set('Cache-Control','public, max-age=86400').type(storage.detectMime(buffer)).send(buffer);
+}));
 router.get('/donations/mine', requireUser, asyncHandler(async (req,res) => res.json(await donations.history(req.user))));
 router.post('/donations/:id', requireUser, rateLimit({name:'donate',limit:20,windowMs:60000}),
   asyncHandler(async (req,res) => res.status(201).json(await donations.donate(req.user,req.params.id,req.body))));
 const manageFunds = [requireUser, requirePermission('catalog.listing.moderate')];
 router.get('/admin/donations', ...manageFunds, asyncHandler(async (req,res) => res.json(await donations.campaigns(true))));
-router.post('/admin/donations', ...manageFunds, asyncHandler(async (req,res) => res.status(201).json(await donations.save(null,req.body))));
-router.patch('/admin/donations/:id', ...manageFunds, asyncHandler(async (req,res) => res.json(await donations.save(req.params.id,req.body))));
+router.post('/admin/donations', ...manageFunds, upload.single('photoFile'), asyncHandler(async (req,res) => res.status(201).json(await donations.save(null,req.body,req.user,req.file))));
+router.patch('/admin/donations/:id', ...manageFunds, upload.single('photoFile'), asyncHandler(async (req,res) => res.json(await donations.save(req.params.id,req.body,req.user,req.file))));
 router.get('/admin/donations/history', requireUser, requirePermission('finance.read'),
   asyncHandler(async (req,res) => res.json(await donations.history())));
 
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 8 * 1024 * 1024 } });
+
 
 function portal(req){return req.get('x-petlov-portal')==='admin'?'admin':'customer'}
 function cookieName(req){return portal(req)==='admin'?'petlov_admin_refresh':'petlov_refresh'}

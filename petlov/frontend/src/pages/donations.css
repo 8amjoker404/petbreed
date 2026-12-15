@@ -3,7 +3,6 @@
 .funds h2{font-size:1.55rem;line-height:1.2;margin:0}
 .funds p{line-height:1.6;white-space:pre-line;margin:0 0 12px}
 .funds small{color:#45697e;font-weight:600}
-.funds .fund-notice{padding:12px 18px;background:#e5f2fa;border-radius:14px}
 .fund-grid,.fund-detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:24px;margin-top:26px}
 .fund-card,.fund-form,.fund-history{border:1px solid #dbe6ed;background:white;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px #203e5308}
 .fund-card{display:flex;flex-direction:column}
@@ -29,3 +28,6 @@
 .fund-desk .fund-form{max-width:640px}
 .fund-desk .fund-grid{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
 .funds [role=alert]{color:#982f24}
+.fund-photo{display:grid;gap:12px;min-width:0}
+.fund-photo img{width:100%;max-height:280px;object-fit:contain;background:#edf5fa;border-radius:14px}
+.fund-photo button{justify-self:start;text-decoration:underline;color:#235570}

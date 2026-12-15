@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api/client';
@@ -8,7 +8,7 @@ import './donations.css';
 
 type Fund = {
   id:string; name:string; title:string; photo:string; story:string; status:string;
-  goal_minor:string; raised:string; gifts:string; demo:number;
+  goal_minor:string; raised:string; gifts:string;
 };
 type Catalogue = {sandbox:boolean; rows:Fund[]};
 type Gift = {
@@ -25,9 +25,9 @@ const money = (minor:string) => (Number(minor)/100).toLocaleString('en-US',{
 
 function Campaign({fund,admin=false,edit}:{fund:Fund;admin?:boolean;edit?:()=>void}) {
   return <article className="fund-card">
-    <img src={fund.photo} alt={fund.name} loading="lazy" referrerPolicy="no-referrer"/>
+    <img src={photoSrc(fund.photo)} alt={fund.name} loading="lazy" referrerPolicy="no-referrer"/>
     <div>
-      <small>{fund.name}{fund.demo ? ' · Demo' : ''}{admin && ' · '+fund.status}</small>
+      <small>{fund.name}{admin && ' · '+fund.status}</small>
       <h2>{fund.title}</h2>
       <p>{fund.story}</p>
       <div className="fund-total"><strong>{money(fund.raised)} raised</strong><span>Goal {money(fund.goal_minor)}</span></div>
@@ -103,11 +103,10 @@ export default function Donations() {
   return <section className="funds">
     {id?<Link to="/donate">← All fundraisers</Link>:<small>Loving Hearts Pet · Fundraisers</small>}
     <h1>{id?fund?.title || 'Fundraiser':'Help a pet get the care they need'}</h1>
-    {funds.data?.sandbox && <p className="fund-notice">Test mode · These donations are simulated. No money will be transferred.</p>}
     {funds.error?<p role="alert">{funds.error.message}</p>:id?
       fund?<div className="fund-detail">
-        <div><img src={fund.photo} alt={fund.name} referrerPolicy="no-referrer"/>
-          <h2>Meet {fund.name}{fund.demo?' · Demo':''}</h2><p>{fund.story}</p>
+        <div><img src={photoSrc(fund.photo)} alt={fund.name} referrerPolicy="no-referrer"/>
+          <h2>Meet {fund.name}</h2><p>{fund.story}</p>
           <progress aria-label="Progress" max={Number(fund.goal_minor)} value={Number(fund.raised)}/>
           <strong>{money(fund.raised)} raised toward {money(fund.goal_minor)}</strong>
         </div>
@@ -119,6 +118,52 @@ export default function Donations() {
   </section>;
 }
 
+function photoSrc(value:string) {
+  return value.startsWith('/donation-photos/') ? (import.meta.env.VITE_API_URL || '/api/v1').replace(/\/$/,'')+value : value;
+}
+
+function CampaignPhoto({initial=''}:{initial?:string}) {
+  const [url,setUrl]=useState(initial);
+  const [local,setLocal]=useState('');
+  const [error,setError]=useState('');
+  useEffect(()=>()=>{if(local) URL.revokeObjectURL(local)},[local]);
+  const source=local || photoSrc(url.trim());
+  return <div className="fund-photo">
+    <label>Photo URL<input name="photo" type="text" maxLength={700} value={url}
+      required={!local} disabled={!!local} placeholder="https://… or /media/…"
+      onChange={e=>{setUrl(e.target.value);setError('')}}/></label>
+    <label>Or upload a photo<input type="file" name="photoFile" accept="image/jpeg,image/png,image/webp"
+      onChange={e=>{
+        const file=e.target.files?.[0];
+        if(file && (file.size>8*1024*1024 || !['image/jpeg','image/png','image/webp'].includes(file.type))){
+          e.target.value='';setLocal('');setError('Choose a JPEG, PNG or WebP file up to 8 MB.');return;
+        }
+        setError('');setLocal(file?URL.createObjectURL(file):'');
+      }}/></label>
+    <small>JPEG, PNG or WebP · Up to 8 MB</small>
+    {local && <button type="button" onClick={e=>{
+      const input=e.currentTarget.form?.elements.namedItem('photoFile') as HTMLInputElement;
+      input.value='';setLocal('');setError('');
+    }}>Remove selected file</button>}
+    {source && /^(https:\/\/|blob:|\/media\/|\/api\/)/.test(source) &&
+      <img key={source} src={source} alt="Campaign photo preview" referrerPolicy="no-referrer"
+        onError={()=>setError('Unable to preview this image. Check the URL or choose another photo.')}
+        onLoad={()=>setError('')}/>}
+    {error && <small role="alert">{error}</small>}
+  </div>;
+}
+
+function CampaignTotals({fund}:{fund?:Fund|null}) {
+  const [entryId]=useState(()=>crypto.randomUUID());
+  const raised=Number(fund?.raised || 0)/100;
+  const gifts=Number(fund?.gifts || 0);
+  return <>
+    <input type="hidden" name="entryId" value={entryId}/>
+    <label>Raised (USD)<input type="number" name="raised" required min={raised} step="0.01" defaultValue={raised.toFixed(2)}/></label>
+    <label>Donations<input type="number" name="gifts" required min={gifts} step="1" defaultValue={gifts}/></label>
+  </>;
+}
+
 export function DonationAdmin() {
   const {account}=useSession();
   const client=useQueryClient();
@@ -126,15 +171,33 @@ export function DonationAdmin() {
   const funds=useQuery({queryKey:['admin-funds',account?.id],queryFn:()=>api<Catalogue>('/admin/donations')});
   const save=useMutation({
     mutationFn:(data:FormData)=>api('/admin/donations'+(editing?'/'+editing.id:''),{
-      method:editing?'PATCH':'POST',body:JSON.stringify(Object.fromEntries(data))
+      method:editing?'PATCH':'POST',body:data
     }),
-    onSuccess:async()=>{await client.invalidateQueries({queryKey:['admin-funds']});setEditing(undefined)}
+    onSuccess:async()=>{
+      await Promise.all(['admin-funds','donation-history','fundraisers'].map(key=>client.invalidateQueries({queryKey:[key]})));
+      setEditing(undefined);
+    }
   });
-  function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();save.mutate(new FormData(e.currentTarget))}
+  function submit(e:FormEvent<HTMLFormElement>){
+    e.preventDefault();
+    const data=new FormData(e.currentTarget);
+    if(data.has('raised')){
+      // Only record the increase over the snapshot shown when the editor opened.
+      const cents=Math.round(Number(data.get('raised'))*100)-Number(editing?.raised || 0);
+      const count=Number(data.get('gifts'))-Number(editing?.gifts || 0);
+      data.delete('raised');
+      data.delete('gifts');
+      if(cents || count){
+        data.set('anonymousAmount',(cents/100).toFixed(2));
+        data.set('anonymousCount',String(count || 1));
+      }
+    }
+    if(!(data.get('photoFile') as File)?.size)data.delete('photoFile');
+    save.mutate(data)}
   const finance=account?.permissions.some(p=>p==='*'||p==='finance.read');
   return <section className="funds fund-desk">
     <h2>Pet fundraisers</h2>
-    <p>Active campaigns accept donations until closed. Demo pets are only visible to donors in test mode.</p>
+    <p>Active campaigns accept donations until closed.</p>
     {funds.error && <p role="alert">{funds.error.message}</p>}
     {editing===undefined?<><Button onClick={()=>{save.reset();setEditing(null)}}>New campaign</Button>
       <div className="fund-grid">{funds.data?.rows.map(f=><Campaign admin key={f.id} fund={f} edit={()=>{save.reset();setEditing(f)}}/>)}</div>
@@ -144,8 +207,9 @@ export function DonationAdmin() {
         <label>Pet name<input required name="name" maxLength={80} defaultValue={editing?.name}/></label>
         <label>Fundraiser title<input required name="title" maxLength={150} defaultValue={editing?.title}/></label>
         <label>Story and use of funds<textarea required name="story" rows={5} maxLength={4000} defaultValue={editing?.story}/></label>
-        <label>Photo URL<input required name="photo" placeholder="https://… or /media/…" maxLength={700} defaultValue={editing?.photo}/></label>
+        <CampaignPhoto initial={editing?.photo}/>
         <label>Goal (USD)<input required type="number" min="1" step="0.01" max="10000000" name="goal" defaultValue={editing?Number(editing.goal_minor)/100:undefined}/></label>
+        {account?.permissions.some(p=>p==='*'||p==='finance.reconcile') && <CampaignTotals fund={editing}/>}
         <label>Status<select name="status" defaultValue={editing?.status || 'draft'}>
           <option value="draft">Draft</option><option value="active">Active</option><option value="closed">Closed</option>
         </select></label>
