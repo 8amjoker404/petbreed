@@ -105,7 +105,7 @@ export function PlatformInventory(){
  const heading=kind==='animals'?'Animal listings':kind==='kits'?'Care kits':'Supplies';
  const groups=list.data?.groups||[];
  return <div className="pi-workspace">
-  <div className="pi-head"><div><h2>Inventory management</h2><p>Review and manage every animal, care kit and supply listed by Petlov.</p></div>{kind==='animals'&&<Button onClick={()=>go(undefined,'new')}>+ New animal</Button>}</div>
+  <div className="pi-head"><div><h2>Inventory management</h2><p>Review and manage every animal, care kit and supply listed by Loving Hearts Pet.</p></div>{kind==='animals'&&<Button onClick={()=>go(undefined,'new')}>+ New animal</Button>}</div>
   <div className="pi-kinds">{([['animals','Animals','Published companions'],['kits','Care kits','Published bundles'],['supplies','Supplies','Published shop listings']] as const).map(([value,title,note])=><button key={value} type="button" aria-pressed={kind===value} onClick={()=>choose(value)}><span>{title}</span><strong>{sections?sections[value]:'…'}</strong><small>{note}</small></button>)}</div>
   <div className="pi-metrics">{metrics.map(([value,title,amount])=><button key={value} type="button" aria-pressed={status===value} onClick={()=>{setStatus(value);setPage(1)}}><span>{title}</span><strong>{amount??'…'}</strong></button>)}</div>
   <section className="admin-dashboard-card">

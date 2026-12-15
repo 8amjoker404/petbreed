@@ -49,7 +49,7 @@ async function reply(user,id,input,admin=false){
  await exec(c,'INSERT INTO support_messages(ticket_id,author_id,body) VALUES(?,?,?)',[t.id,user.id,body]);
  await exec(c,'UPDATE support_tickets SET status=?,updated_at=CURRENT_TIMESTAMP(3) WHERE id=?',[status,t.id]);return {id,status,owner:t.user_id};
  });
- if(admin)try{await notify(null,{userId:result.owner,kind:'support',title:result.status==='resolved'?'Support request resolved':result.status==='closed'?'Support request closed':'Support request updated',body:'Petlov support has updated your request. Sign in to read the response and current status.',data:{ticketId:id}})}catch{}
+ if(admin)try{await notify(null,{userId:result.owner,kind:'support',title:result.status==='resolved'?'Support request resolved':result.status==='closed'?'Support request closed':'Support request updated',body:'Loving Hearts Pet support has updated your request. Sign in to read the response and current status.',data:{ticketId:id}})}catch{}
  return {id,status:result.status};
 }
 async function close(user,id){return withTransaction(async c=>{const [t]=await exec(c,'SELECT id,status FROM support_tickets WHERE public_id=? AND user_id=? FOR UPDATE',[id,user.id]);if(!t)throw new AppError(404,'not_found','Support request not found.');await exec(c,"UPDATE support_tickets SET status='closed',updated_at=CURRENT_TIMESTAMP(3) WHERE id=?",[t.id]);return {id,status:'closed'}})}

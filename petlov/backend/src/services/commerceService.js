@@ -605,7 +605,7 @@ async function getPlatformProduct(slug) {
      WHERE p.slug=? AND o.slug='petlov'`,
     [slug],
   );
-  if (!rows.length) throw new AppError(404, 'not_found', 'That Petlov product could not be found.');
+  if (!rows.length) throw new AppError(404, 'not_found', 'That Loving Hearts Pet product could not be found.');
   const variants = await query(
     `SELECT v.sku, v.name, v.price_minor, COALESCE(SUM(i.quantity - i.reserved), 0) AS available
      FROM product_variants v LEFT JOIN inventory i ON i.variant_id=v.id
@@ -644,7 +644,7 @@ async function setPlatformProductStatus(slug, status) {
     `SELECT p.id, p.status, p.regulated_class FROM products p JOIN organizations o ON o.id=p.organization_id WHERE p.slug=? AND o.slug='petlov'`,
     [slug],
   );
-  if (!rows.length) throw new AppError(404, 'not_found', 'That Petlov product could not be found.');
+  if (!rows.length) throw new AppError(404, 'not_found', 'That Loving Hearts Pet product could not be found.');
   if (!(PRODUCT_STATUS[rows[0].status] || []).includes(next)) throw new AppError(409, 'invalid_transition', 'This product cannot move to that state.');
   if (next === 'published' && rows[0].regulated_class === 'veterinary_medicine') throw new AppError(403, 'regulated_product', 'Veterinary medicines cannot be published.');
   const updated = await query('UPDATE products SET status=? WHERE id=? AND status=?', [next, rows[0].id, rows[0].status]);
@@ -657,7 +657,7 @@ async function updatePlatformProduct(slug, input) {
     `SELECT p.id, p.currency_code FROM products p JOIN organizations o ON o.id=p.organization_id WHERE p.slug=? AND o.slug='petlov'`,
     [slug],
   );
-  if (!rows.length) throw new AppError(404, 'not_found', 'That Petlov product could not be found.');
+  if (!rows.length) throw new AppError(404, 'not_found', 'That Loving Hearts Pet product could not be found.');
   const name = String(input.name || '').trim();
   const description = String(input.description || '').trim();
   const brand = input.brand == null || String(input.brand).trim() === '' ? null : String(input.brand).trim();

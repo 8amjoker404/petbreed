@@ -40,12 +40,12 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now petlov-api petlov-worker
 
 # This VPS uses nginx (not Caddy). HTTP→HTTPS must be 308 so POSTs keep their method.
-sudo cp infrastructure/nginx-petlov.store.conf /etc/nginx/sites-available/petlov.store
+sudo cp infrastructure/nginx-lovingheartspet.site.conf /etc/nginx/sites-available/lovingheartspet.site
 sudo nginx -t && sudo systemctl reload nginx
 
 ./deploy/deploy.sh   # later releases
 ```
 
-Health: `curl -fsS https://petlov.store/api/v1/health` and `/api/v1/ready`.
+Health: `curl -fsS https://www.lovingheartspet.site/api/v1/health` and `/api/v1/ready`.
 
-Auth probe (logged out): `curl -sS -o /dev/null -w '%{http_code}\n' -X POST https://petlov.store/api/v1/auth/refresh` → `204`.
+Auth probe (logged out): `curl -sS -o /dev/null -w '%{http_code}\n' -X POST https://www.lovingheartspet.site/api/v1/auth/refresh` → `204`.

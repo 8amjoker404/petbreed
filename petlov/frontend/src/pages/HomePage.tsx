@@ -67,7 +67,7 @@ export function HomePage() {
 
   return (
     <div className="home-editorial" ref={homeRef}>
-      <section className="petlov-hero immersive-hero" ref={heroRef} aria-label="Featured Petlov collections" aria-roledescription="carousel">
+      <section className="petlov-hero immersive-hero" ref={heroRef} aria-label="Featured Loving Hearts Pet collections" aria-roledescription="carousel">
         <div className="immersive-background" aria-hidden="true">{slides.map((item,i)=><div key={item.label} className={i===active?'immersive-frame active':'immersive-frame'} style={{backgroundImage: `url("${item.image}")`}}><img src={item.image} alt="" fetchPriority={i===0?'high':'low'} /></div>)}</div>
         <div className="immersive-shade" aria-hidden="true"/>
         <div className="immersive-copy" key={slide.title}>
@@ -80,7 +80,7 @@ export function HomePage() {
           <button type="button" aria-label="Next collection" onClick={()=>setActive(i=>(i+1)%slideCount)}>&#8594;</button>
         </div>
       </section>
-      <nav className="home-paths" aria-label="Explore Petlov">
+      <nav className="home-paths" aria-label="Explore Loving Hearts Pet">
         {[
           ['01','Find a companion','Explore species','/species'],
           ['02','Everyday essentials','Browse the shop','/shop'],
@@ -124,8 +124,8 @@ export function HomePage() {
       <section className="section split signature-care">
         <img src="/media/catalogue/golden-retriever-2.jpg" alt="A golden retriever photographed outdoors" width={1600} height={900} loading="eager" />
         <div>
-          <span className="editorial-label">THE PETLOV CARE EXPERIENCE</span><h2 className="section-title">Bring them home prepared.</h2>
-          <p className="lede">When you choose an animal, Petlov builds a care package from that species, age, and the rules for their welfare. Essentials stay in place unless you already have them.</p>
+          <span className="editorial-label">THE LOVING HEARTS PET CARE EXPERIENCE</span><h2 className="section-title">Bring them home prepared.</h2>
+          <p className="lede">When you choose an animal, Loving Hearts Pet builds a care package from that species, age, and the rules for their welfare. Essentials stay in place unless you already have them.</p>
           <p><Link className="btn" to="/animals">Discover personalized care <ArrowIcon /></Link></p><div className="care-mini"><span>01 / Find</span><span>02 / Prepare</span><span>03 / Welcome home</span></div>
         </div>
       </section>
@@ -173,8 +173,8 @@ export function HomePage() {
           <strong>Transportation</strong>
         </Link>
       </section>
-      <section className="section home-final"><div><span className="editorial-label">A LIFETIME OF LITTLE MOMENTS</span><h2>Already part of the family?</h2><p>Give your companion a place of their own on Petlov. Keep their care, records and everyday essentials together.</p><Link className="btn" to="/account/animals/new">Register your animal <ArrowIcon /></Link><Link className="home-final-link" to="/guides">Explore care guides</Link></div><img src="/media/services/unsplash/boarding.jpg" alt="Companion resting comfortably" loading="eager"/></section>
-      <section className="home-commitment"><Link to="/welfare">Animal welfare first <ArrowIcon /></Link><Link to="/trust">Responsible marketplace <ArrowIcon /></Link><Link to="/help">Here to help <ArrowIcon /></Link><Link to="/sell">Grow with Petlov <ArrowIcon /></Link></section>
+      <section className="section home-final"><div><span className="editorial-label">A LIFETIME OF LITTLE MOMENTS</span><h2>Already part of the family?</h2><p>Give your companion a place of their own on Loving Hearts Pet. Keep their care, records and everyday essentials together.</p><Link className="btn" to="/account/animals/new">Register your animal <ArrowIcon /></Link><Link className="home-final-link" to="/guides">Explore care guides</Link></div><img src="/media/services/unsplash/boarding.jpg" alt="Companion resting comfortably" loading="eager"/></section>
+      <section className="home-commitment"><Link to="/welfare">Animal welfare first <ArrowIcon /></Link><Link to="/trust">Responsible marketplace <ArrowIcon /></Link><Link to="/help">Here to help <ArrowIcon /></Link><Link to="/sell">Grow with Loving Hearts Pet <ArrowIcon /></Link></section>
     </div>
   );
 }

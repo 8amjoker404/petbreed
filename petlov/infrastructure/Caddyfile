@@ -1,9 +1,9 @@
 # Install: sudo cp infrastructure/Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy
-www.petlov.store {
-	redir https://petlov.store{uri} permanent
+lovingheartspet.site {
+	redir https://www.lovingheartspet.site{uri} permanent
 }
 
-petlov.store {
+www.lovingheartspet.site {
 	encode gzip
 
 	header {

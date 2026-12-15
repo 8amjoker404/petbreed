@@ -37,7 +37,7 @@ Health: `GET /api/v1/health` · Ready: `GET /api/v1/ready`
 Experienced-ops path lives in [`deploy/README.md`](deploy/README.md).
 
 - Compose: `docker-compose.prod.yml` (loopback only)
-- Proxy: `infrastructure/Caddyfile` → `petlov.store`
+- Proxy: `infrastructure/Caddyfile` → `lovingheartspet.site`
 - Units: `deploy/systemd/petlov-api.service`, `petlov-worker.service`
 - Env template: `backend/.env.production.example`
 - Release: `./deploy/deploy.sh`

@@ -13,14 +13,14 @@ test('the same listing keeps the same seller', () => {
   assert.deepEqual(second, first);
 });
 
-test('about one in five catalogue listings stay with Petlov', () => {
+test('about one in five catalogue listings stay with Loving Hearts Pet', () => {
   let petlov = 0;
   const total = 5000;
   for (let i = 0; i < total; i += 1) {
     if (catalogueSeller(uuid(i), 'Portland').platform) petlov += 1;
   }
   const share = petlov / total;
-  assert.ok(share > 0.17 && share < 0.23, `Petlov share was ${share}`);
+  assert.ok(share > 0.17 && share < 0.23, `Loving Hearts Pet share was ${share}`);
 });
 
 test('other sellers use a short local name and stay in that city', () => {
@@ -38,5 +38,5 @@ test('other sellers use a short local name and stay in that city', () => {
 test('seller names are unique and are not the brand', () => {
   const names = Object.values(SELLERS_BY_CITY).flat();
   assert.equal(new Set(names).size, names.length);
-  assert.ok(names.every((name) => name !== 'Petlov' && name !== 'Petlove'));
+  assert.ok(names.every((name) => name !== 'Loving Hearts Pet' && name !== 'Petlove'));
 });

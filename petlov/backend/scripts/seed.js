@@ -129,9 +129,9 @@ const SPECIES = [
   ['cattle', 'cattle', 'Cattle', 'Bos taurus', 'permitted', 28, 'optional', 'Cattle need appropriate housing or pasture, handling facilities, and a feeding plan.', 'Pasture or housing and safe handling.'],
   ['poultry', 'chicken', 'Chicken', 'Gallus gallus domesticus', 'permitted', 56, 'optional', 'Chickens need space, a predator-proof house, and a balanced feed.', 'A secure coop and run.'],
   ['other-domestic', 'duck', 'Domestic duck', 'Anas platyrhynchos domesticus', 'permitted', 56, 'optional', 'Ducks need water to wash, a secure house, and a diet made for waterfowl.', 'A predator-proof house and access to water for bathing.'],
-  ['other-domestic', 'primate', 'Primate', null, 'prohibited', 0, 'optional', 'Primates are not available on Petlov.', 'Not applicable.'],
-  ['other-domestic', 'big-cat', 'Big cat', null, 'prohibited', 0, 'optional', 'Big cats are not available on Petlov.', 'Not applicable.'],
-  ['reptiles', 'venomous-snake', 'Venomous snake', null, 'prohibited', 0, 'optional', 'Venomous snakes are not available on Petlov.', 'Not applicable.'],
+  ['other-domestic', 'primate', 'Primate', null, 'prohibited', 0, 'optional', 'Primates are not available on Loving Hearts Pet.', 'Not applicable.'],
+  ['other-domestic', 'big-cat', 'Big cat', null, 'prohibited', 0, 'optional', 'Big cats are not available on Loving Hearts Pet.', 'Not applicable.'],
+  ['reptiles', 'venomous-snake', 'Venomous snake', null, 'prohibited', 0, 'optional', 'Venomous snakes are not available on Loving Hearts Pet.', 'Not applicable.'],
 ];
 
 const BREEDS = {
@@ -217,13 +217,13 @@ const DEFAULT_CARE = [
 ];
 
 const PAGES = {
-  about: ['About Petlov', 'Petlov brings animal discovery, everyday essentials, and trusted care services together in one place. Our goal is to make every step of welcoming and caring for an animal more thoughtful, informed, and convenient.\n\nPetlov care records help owners keep important details together. They do not replace official veterinary or government documents.'],
-  help: ['Help', 'Search the guides for species care, or open a support request from your account.\n\nIf an animal may be injured or acutely ill, contact a veterinarian. Petlov support cannot diagnose or prescribe.'],
+  about: ['About Loving Hearts Pet', 'Loving Hearts Pet brings animal discovery, everyday essentials, and trusted care services together in one place. Our goal is to make every step of welcoming and caring for an animal more thoughtful, informed, and convenient.\n\nPetlov care records help owners keep important details together. They do not replace official veterinary or government documents.'],
+  help: ['Help', 'Search the guides for species care, or open a support request from your account.\n\nIf an animal may be injured or acutely ill, contact a veterinarian. Loving Hearts Pet support cannot diagnose or prescribe.'],
   contact: ['Contact', 'Use the support form in your account for orders, listings, and account access.\n\nA public support address will be published with the operating company details before launch.'],
   trust: ['Trust and safety', 'Sellers submit identity, business, and address information before a listing can be reviewed. Listings are not public until they are approved.\n\nYou can report a listing, message, or seller from the item itself. Reports are kept with the moderation record.\n\nPetlov does not list protected wildlife, prohibited species, or animals below the platform minimum transfer age.'],
-  welfare: ['Animal welfare', 'An animal purchase on Petlov is not complete at payment. The seller and the buyer both confirm handover, and essential care requirements must be met or evidenced first.\n\nCross-border animal movement is off until a route is approved. Animals are not shipped as ordinary parcels.\n\nMinimum transfer ages are Petlov welfare floors. They are not a statement of the law in every country. A country may require a higher age, a licence, or may prohibit a species. Those rules are configured by administrators and enforced on the server.'],
-  terms: ['Terms', 'These terms will name the contracting company before launch. By creating an account you agree to provide accurate information and to use Petlov only for lawful, humane animal care.\n\nListings, prices, and availability are confirmed by the server at checkout. A listing can be withdrawn or suspended.\n\nPayment confirmation comes from the payment provider. A screenshot or a transaction reference typed by a customer does not confirm a payment.'],
-  privacy: ['Privacy', 'Petlov stores the account, animal, order, and message records needed to run the marketplace. Payment card numbers are not stored because card payments are not active. Cryptocurrency private keys are never collected.\n\nThe legal entity responsible for personal data, the regions served, and the retention schedule will be published before launch.'],
+  welfare: ['Animal welfare', 'An animal purchase on Loving Hearts Pet is not complete at payment. The seller and the buyer both confirm handover, and essential care requirements must be met or evidenced first.\n\nCross-border animal movement is off until a route is approved. Animals are not shipped as ordinary parcels.\n\nMinimum transfer ages are Loving Hearts Pet welfare floors. They are not a statement of the law in every country. A country may require a higher age, a licence, or may prohibit a species. Those rules are configured by administrators and enforced on the server.'],
+  terms: ['Terms', 'These terms will name the contracting company before launch. By creating an account you agree to provide accurate information and to use Loving Hearts Pet only for lawful, humane animal care.\n\nListings, prices, and availability are confirmed by the server at checkout. A listing can be withdrawn or suspended.\n\nPayment confirmation comes from the payment provider. A screenshot or a transaction reference typed by a customer does not confirm a payment.'],
+  privacy: ['Privacy', 'Loving Hearts Pet stores the account, animal, order, and message records needed to run the marketplace. Payment card numbers are not stored because card payments are not active. Cryptocurrency private keys are never collected.\n\nThe legal entity responsible for personal data, the regions served, and the retention schedule will be published before launch.'],
   payments: ['Payments', 'Available payment methods depend on your country and the type of purchase. The options shown at checkout reflect what is currently available for your location.\n\nCryptocurrency payments are confirmed only after the payment service verifies the transaction. A payment is not complete based on a screenshot or a reference entered by a customer.\n\nAny test payment clearly identified as a test does not transfer real funds.'],
   refunds: ['Refunds and cancellations', 'A refund is recorded against the original order and the ledger. It does not erase the order.\n\nAnimal orders can be stopped before handover where welfare or verification requires it. Payment alone does not transfer ownership.\n\nThe commercial refund window for supplies will be published with the operating company terms. Until then, refunds are handled case by case by a finance administrator.'],
   regions: ['Regions', 'Not every species, seller, or payment method is available in every country. Your country is the country on your account, not an estimate from your network address.\n\nAnimal sales stay disabled for live trade until a region is approved. Cross-border animal transport stays off by default.'],
@@ -293,7 +293,7 @@ async function seed() {
     }
     await query(
       `INSERT INTO compliance_rules (code, title, description) VALUES (?, ?, ?)`,
-      ['minimum-transfer-age', 'Minimum transfer age', 'Petlov will not list an animal younger than the species minimum transfer age. This is a platform welfare floor, not legal advice.'],
+      ['minimum-transfer-age', 'Minimum transfer age', 'Loving Hearts Pet will not list an animal younger than the species minimum transfer age. This is a platform welfare floor, not legal advice.'],
     );
     await query(
       `INSERT INTO system_settings (setting_key, setting_value) VALUES
@@ -371,18 +371,18 @@ async function seed() {
     await query(
       `INSERT INTO care_guides (slug, locale, species_id, title, body)
        SELECT 'before-you-bring-a-dog-home', 'en', id, 'Before you bring a dog home',
-              'Confirm who will walk, feed, and train the dog. Budget for food, preventive veterinary care, and time. Petlov will ask you to resolve essential care items before handover.'
+              'Confirm who will walk, feed, and train the dog. Budget for food, preventive veterinary care, and time. Loving Hearts Pet will ask you to resolve essential care items before handover.'
        FROM animal_species WHERE slug = 'dog'`,
     );
     await query(
       `INSERT INTO care_guides (slug, locale, species_id, title, body)
        SELECT 'cycling-an-aquarium', 'en', id, 'Cycling an aquarium',
-              'An aquarium needs a working nitrogen cycle before fish are added. Test ammonia, nitrite, and nitrate. Petlov treats a cycled aquarium as essential for fish handover.'
+              'An aquarium needs a working nitrogen cycle before fish are added. Test ammonia, nitrite, and nitrate. Loving Hearts Pet treats a cycled aquarium as essential for fish handover.'
        FROM animal_species WHERE slug = 'freshwater-community-fish'`,
     );
     await query(
       `INSERT INTO email_templates (code, locale, subject, body) VALUES
-       ('verify_email', 'en', 'Confirm your Petlov email', 'Your confirmation code is included in the message sent at registration.'),
+       ('verify_email', 'en', 'Confirm your Loving Hearts Pet email', 'Your confirmation code is included in the message sent at registration.'),
        ('payment_received', 'en', 'Payment confirmed', 'The payment provider confirmed a payment. Ownership still requires handover.')`,
     );
   }

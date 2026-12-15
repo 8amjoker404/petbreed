@@ -51,9 +51,9 @@ const PUBLIC_LISTING_SQL = `
 
 function platformLister() {
   return {
-    name: 'Petlov',
-    profileTitle: 'Listed by Petlov',
-    profileDescription: 'Petlov lists this animal directly.',
+    name: 'Loving Hearts Pet',
+    profileTitle: 'Listed by Loving Hearts Pet',
+    profileDescription: 'Loving Hearts Pet lists this animal directly.',
   };
 }
 
@@ -126,7 +126,7 @@ function presentListing(row, media) {
       city: stored ? stored.city : (catalogue || isPlatformListing ? row.city : row.seller_city),
       isPlatformListing,
       demonstration: Boolean(stored),
-      displayLabel: isPlatformListing ? 'Petlov marketplace listing' : 'Independent seller',
+      displayLabel: isPlatformListing ? 'Loving Hearts Pet marketplace listing' : 'Independent seller',
     },
     media: media || [],
     catalogue,
@@ -259,7 +259,7 @@ async function getByPublicId(publicId, { includeUnpublished } = {}) {
 
 async function assertWelfare(connection, species, input, countryCode) {
   if (species.commerce_status === 'prohibited') {
-    throw new AppError(400, 'species_prohibited', 'This species cannot be listed on Petlov.');
+    throw new AppError(400, 'species_prohibited', 'This species cannot be listed on Loving Hearts Pet.');
   }
   const regional = await exec(
     connection,
@@ -271,7 +271,7 @@ async function assertWelfare(connection, species, input, countryCode) {
   }
   const days = ageInDays(input.dateOfBirth);
   if (input.dateOfBirth && days != null && days < species.min_transfer_age_days) {
-    throw new AppError(400, 'underage_transfer', 'This animal is below the minimum age Petlov allows for transfer.');
+    throw new AppError(400, 'underage_transfer', 'This animal is below the minimum age Loving Hearts Pet allows for transfer.');
   }
 }
 
@@ -286,7 +286,7 @@ async function createListing(user, input, { platformManaged = false } = {}) {
   let org;
   if (platformManaged) {
     const platformOrgs = await query("SELECT * FROM organizations WHERE slug = 'petlov' AND status = 'active' LIMIT 1");
-    if (!platformOrgs.length) throw new AppError(409, 'platform_listing_unavailable', 'Petlov marketplace listings are not configured.');
+    if (!platformOrgs.length) throw new AppError(409, 'platform_listing_unavailable', 'Loving Hearts Pet marketplace listings are not configured.');
     org = { ...platformOrgs[0], member_role: 'owner' };
   } else {
     org = await requireMember(user.id, input.organizationId);
@@ -298,7 +298,7 @@ async function createListing(user, input, { platformManaged = false } = {}) {
   if (!speciesRows.length) throw new AppError(400, 'invalid_species', 'Choose a species from the directory.');
   const species = speciesRows[0];
   if (species.commerce_status === 'prohibited') {
-    throw new AppError(400, 'species_prohibited', 'This species cannot be listed on Petlov.');
+    throw new AppError(400, 'species_prohibited', 'This species cannot be listed on Loving Hearts Pet.');
   }
   const customBreed = parseCustomBreed(input);
   let breed = null;
@@ -418,7 +418,7 @@ async function loadPlatformListing(publicId) {
     `SELECT l.* FROM animal_listings l JOIN organizations o ON o.id = l.organization_id
      WHERE l.public_id = ? AND o.slug = 'petlov'`, [publicId],
   );
-  if (!rows.length) throw new AppError(404, 'not_found', 'That Petlov listing could not be found.');
+  if (!rows.length) throw new AppError(404, 'not_found', 'That Loving Hearts Pet listing could not be found.');
   return rows[0];
 }
 
@@ -454,7 +454,7 @@ async function listPlatformListings(filters) {
 }
 async function getPlatformInventoryListing(id) {
   const rows=await query(PUBLIC_LISTING_SQL+" WHERE l.public_id=? AND o.slug='petlov'",[id]);
-  if(!rows.length)throw new AppError(404,'not_found','That Petlov inventory listing could not be found.');
+  if(!rows.length)throw new AppError(404,'not_found','That Loving Hearts Pet inventory listing could not be found.');
   return (await presentMany(rows))[0];
 }
 
@@ -467,14 +467,14 @@ async function publishPlatform(publicId, actor) {
     const locked = await exec(connection, 'SELECT * FROM animal_listings WHERE id = ? FOR UPDATE', [listing.id]);
     let current = locked[0];
     if (current.status === 'draft') {
-      await changeStatus(connection, current, 'pending_review', actor.id, 'Prepared in Petlov administration');
+      await changeStatus(connection, current, 'pending_review', actor.id, 'Prepared in Loving Hearts Pet administration');
       current = { ...current, status: 'pending_review' };
     }
     if (current.status === 'pending_review') {
-      await changeStatus(connection, current, 'approved', actor.id, 'Approved by Petlov marketplace administration');
+      await changeStatus(connection, current, 'approved', actor.id, 'Approved by Loving Hearts Pet marketplace administration');
       current = { ...current, status: 'approved' };
     }
-    await changeStatus(connection, current, 'published', actor.id, 'Published by Petlov marketplace administration');
+    await changeStatus(connection, current, 'published', actor.id, 'Published by Loving Hearts Pet marketplace administration');
   });
   return getByPublicId(publicId, { includeUnpublished: true });
 }
@@ -513,14 +513,14 @@ async function submitListing(user, publicId, { platformManaged = false } = {}) {
     [listing.animal_record_id],
   );
   if (animal[0].commerce_status === 'prohibited') {
-    throw new AppError(400, 'species_prohibited', 'This species cannot be listed on Petlov.');
+    throw new AppError(400, 'species_prohibited', 'This species cannot be listed on Loving Hearts Pet.');
   }
   if (animal[0].microchip_policy === 'required_for_transfer' && !animal[0].microchip) {
     throw new AppError(400, 'microchip_required', 'Add the microchip identification before submitting this listing.');
   }
   const days = ageInDays(animal[0].date_of_birth);
   if (animal[0].date_of_birth && days < animal[0].min_transfer_age_days) {
-    throw new AppError(400, 'underage_transfer', 'This animal is below the minimum age Petlov allows for transfer.');
+    throw new AppError(400, 'underage_transfer', 'This animal is below the minimum age Loving Hearts Pet allows for transfer.');
   }
   await withTransaction(async (connection) => {
     await changeStatus(connection, listing, 'pending_review', user.id, 'Submitted for review');

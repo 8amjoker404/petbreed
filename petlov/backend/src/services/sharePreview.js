@@ -27,11 +27,11 @@ async function animalPage(publicId) {
   const photo = (listing.media || []).find((item) => item.kind === 'photo') || listing.media?.[0];
   const pageUrl = absoluteUrl(`/animals/${listing.id}`);
   const imageUrl = absoluteUrl(photo?.url || '/media/catalogue/golden-retriever-1.jpg');
-  const title = `${listing.animal?.name || listing.title} · Petlov`;
+  const title = `${listing.animal?.name || listing.title} · Loving Hearts Pet`;
   const description = truncate(
     listing.summary
       || listing.description
-      || `${listing.animal?.name || 'An animal'} listed on Petlov${listing.location?.city ? ` in ${listing.location.city}` : ''}.`,
+      || `${listing.animal?.name || 'An animal'} listed on Loving Hearts Pet${listing.location?.city ? ` in ${listing.location.city}` : ''}.`,
   );
   const imageType = photo?.mimeType || 'image/jpeg';
 
@@ -44,7 +44,7 @@ async function animalPage(publicId) {
   <meta name="description" content="${escapeHtml(description)}"/>
   <link rel="canonical" href="${escapeHtml(pageUrl)}"/>
   <meta property="og:type" content="website"/>
-  <meta property="og:site_name" content="Petlov"/>
+  <meta property="og:site_name" content="Loving Hearts Pet"/>
   <meta property="og:title" content="${escapeHtml(title)}"/>
   <meta property="og:description" content="${escapeHtml(description)}"/>
   <meta property="og:url" content="${escapeHtml(pageUrl)}"/>
@@ -58,7 +58,7 @@ async function animalPage(publicId) {
   <meta http-equiv="refresh" content="0;url=${escapeHtml(pageUrl)}"/>
 </head>
 <body>
-  <p><a href="${escapeHtml(pageUrl)}">View ${escapeHtml(listing.animal?.name || 'this animal')} on Petlov</a></p>
+  <p><a href="${escapeHtml(pageUrl)}">View ${escapeHtml(listing.animal?.name || 'this animal')} on Loving Hearts Pet</a></p>
 </body>
 </html>`;
 }

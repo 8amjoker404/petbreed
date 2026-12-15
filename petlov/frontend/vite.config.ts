@@ -27,8 +27,8 @@ export default defineConfig({
         ],
       },
       manifest: {
-        name: 'Petlov',
-        short_name: 'Petlov',
+        name: 'Loving Hearts Pet',
+        short_name: 'Loving Hearts Pet',
         description: 'A better life for every companion.',
         theme_color: '#1E4634',
         background_color: '#F7F6F3',

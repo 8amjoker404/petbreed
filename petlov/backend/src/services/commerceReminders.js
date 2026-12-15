@@ -17,7 +17,7 @@ async function dispatchCommerceReminders(){
     const [r]=await exec(c,'SELECT status,revision FROM crypto_refund_requests WHERE order_id=?',[o.id]);
     if(r&&r.status!=='awaiting_wallet')return;
     if(!r){const [h]=await exec(c,"SELECT id FROM seller_orders WHERE order_id=? AND status='refund_pending' LIMIT 1",[o.id]);if(!h)return;}
-    key='refund-wallet-reminder:'+o.id+':'+(r?.revision||0);title='Your refund needs your receiving wallet';body='Please sign in to Petlov and provide your receiving wallet in the order refund section. Never send private keys or recovery phrases.';
+    key='refund-wallet-reminder:'+o.id+':'+(r?.revision||0);title='Your refund needs your receiving wallet';body='Please sign in to Loving Hearts Pet and provide your receiving wallet in the order refund section. Never send private keys or recovery phrases.';
    }
    const [prior]=await exec(c,'SELECT id FROM notification_outbox WHERE dedupe_key=?',[key]);if(prior)return;
    await notify(c,{userId:o.user_id,kind,title,body,data:{orderId:o.public_id},dedupeKey:key,inApp:false});

@@ -37,7 +37,7 @@ function hash(value) {
 
 function catalogueSeller(id, city) {
   if (hash(id) % 100 < PETLOV_SHARE) {
-    return { platform: true, name: 'Petlov' };
+    return { platform: true, name: 'Loving Hearts Pet' };
   }
   const pool = SELLERS_BY_CITY[city] || FALLBACK;
   return { platform: false, name: pool[hash(`${id}:seller`) % pool.length] };

@@ -107,11 +107,11 @@ export function SiteLayout() {
             <Link to="/services">Services</Link>
             <Link to="/adoption">Adoption</Link>
             <Link to="/help">Help</Link>
-            <Link to="/sell">Sell on Petlov</Link>
+            <Link to="/sell">Sell on Loving Hearts Pet</Link>
           </nav>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Petlov</span>
+          <span>© {new Date().getFullYear()} Loving Hearts Pet</span>
           <nav aria-label="Legal">
             <Link to="/terms">Terms</Link>
             <Link to="/privacy">Privacy</Link>

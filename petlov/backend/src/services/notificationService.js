@@ -67,8 +67,8 @@ async function deliverOutboxBatch(limit) {
       const [valid]=await query(row.kind==='payment_reminder'?"SELECT o.id FROM orders o WHERE o.public_id=? AND o.user_id=? AND o.status='pending_payment' AND EXISTS(SELECT 1 FROM payment_intents p WHERE p.order_id=o.id AND p.status IN ('requires_payment','pending','underpaid') AND p.expires_at>UTC_TIMESTAMP(3))":"SELECT o.id FROM orders o LEFT JOIN crypto_refund_requests r ON r.order_id=o.id WHERE o.public_id=? AND o.user_id=? AND o.status='paid' AND (r.status='awaiting_wallet' OR (r.id IS NULL AND EXISTS(SELECT 1 FROM seller_orders s WHERE s.order_id=o.id AND s.status='refund_pending')))",[data.orderId,row.user_id]);
       if(!valid){await query("UPDATE notification_outbox SET status='skipped',last_error='order_status_changed' WHERE id=?",[row.id]);continue;}
     }
-    const text=row.kind==='message'?'You have a new message in your Petlov inbox. Sign in to read it.':row.body;
-    let result;try{result=await sendMail({ to: row.email, subject: row.kind==='care_reminder'?row.title:row.kind==='message'?'You have a new Petlov message':row.title, text, kind:row.kind,data, messageKey:row.id });}catch{result={accepted:false,reason:'render_failed'}};
+    const text=row.kind==='message'?'You have a new message in your Loving Hearts Pet inbox. Sign in to read it.':row.body;
+    let result;try{result=await sendMail({ to: row.email, subject: row.kind==='care_reminder'?row.title:row.kind==='message'?'You have a new Loving Hearts Pet message':row.title, text, kind:row.kind,data, messageKey:row.id });}catch{result={accepted:false,reason:'render_failed'}};
     if (result.accepted) {
       sent += 1;
       await query(`UPDATE notification_outbox SET status = 'sent', sent_at=UTC_TIMESTAMP(3), attempts=attempts+1,last_error=NULL,provider_message_id=? WHERE id = ?`, [result.messageId||null,row.id]);

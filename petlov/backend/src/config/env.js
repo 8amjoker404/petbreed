@@ -44,7 +44,7 @@ const env = {
     secure: process.env.SMTP_SECURE === 'true',
     user: process.env.SMTP_USER || '',
     password: process.env.SMTP_PASSWORD || '',
-    from: process.env.SMTP_FROM || 'Petlov <noreply@example.com>',
+    from: process.env.SMTP_FROM || 'Loving Hearts Pet <noreply@example.com>',
   },
   turnstileSecret: process.env.TURNSTILE_SECRET_KEY || '',
   turnstileRequired: process.env.TURNSTILE_REQUIRED === 'true',
@@ -77,7 +77,7 @@ const env = {
   },
   webauthn: {
     rpId: process.env.WEBAUTHN_RP_ID || 'localhost',
-    rpName: process.env.WEBAUTHN_RP_NAME || 'Petlov',
+    rpName: process.env.WEBAUTHN_RP_NAME || 'Loving Hearts Pet',
     origin: process.env.WEBAUTHN_ORIGIN || 'http://127.0.0.1:5177',
   },
   animalSalesMode: process.env.ANIMAL_SALES_MODE || 'sandbox',

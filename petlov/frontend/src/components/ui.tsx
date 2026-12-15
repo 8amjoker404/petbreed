@@ -43,8 +43,8 @@ export function ArrowIcon({ size = 14, className = '' }: { size?: number; classN
 }
 
 export function BrandPreloader() {
-  return <div className="boot glacier-boot" role="status" aria-label="Opening Petlov">
-    <div className="boot-identity"><img src="/brand/petlov-loader.svg" width={160} height={160} alt="" /><div className="word wordmark">petlov<span>.</span></div></div>
+  return <div className="boot glacier-boot" role="status" aria-label="Opening Loving Hearts Pet">
+    <div className="boot-identity"><img src="/brand/petlov-loader.svg" width={160} height={160} alt="" /><div className="word wordmark">Loving Hearts <span>Pet</span></div></div>
   </div>;
 }
 

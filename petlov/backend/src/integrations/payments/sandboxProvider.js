@@ -23,7 +23,7 @@ const ASSETS = [
 
 function assertSandbox() {
   if (env.paymentMode !== 'sandbox') {
-    throw new AppError(409, 'provider_not_configured', 'No live cryptocurrency provider is configured for Petlov.');
+    throw new AppError(409, 'provider_not_configured', 'No live cryptocurrency provider is configured for Loving Hearts Pet.');
   }
   if (!env.sandboxWebhookSecret) {
     throw new AppError(503, 'webhook_not_configured', 'Sandbox payment verification is not configured.');

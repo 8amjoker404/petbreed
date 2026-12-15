@@ -231,7 +231,7 @@ async function confirmHandover(user, orderPublicId, careConfirmed = false) {
         userId: transfer.to_user_id,
         kind: 'ownership_transfer',
         title: 'Ownership recorded',
-        body: 'Both parties confirmed handover. The animal profile is now on your account. This is a Petlov record, not a government passport.',
+        body: 'Both parties confirmed handover. The animal profile is now on your account. This is a Loving Hearts Pet record, not a government passport.',
         dedupeKey: `transfer:${transfer.id}`,
       });
     }
@@ -363,8 +363,8 @@ async function askAssistant(user, question) {
   const urgent = /seizure|not breathing|unconscious|bleeding heavily|poison/i.test(text);
   const animals = await myAnimals(user.id);
   const guidance = urgent
-    ? 'This may need urgent veterinary care. Contact a veterinarian or an emergency clinic. Petlov cannot diagnose illness or prescribe medicine.'
-    : 'Care suggestions below come from Petlov requirements for the species on your account. They are not a diagnosis.';
+    ? 'This may need urgent veterinary care. Contact a veterinarian or an emergency clinic. Loving Hearts Pet cannot diagnose illness or prescribe medicine.'
+    : 'Care suggestions below come from Loving Hearts Pet requirements for the species on your account. They are not a diagnosis.';
   if (!env.ai.apiKey || !env.ai.baseUrl) {
     await query(
       `INSERT INTO ai_usage_records (user_id, model, status) VALUES (?, 'unavailable', 'unavailable')`,
@@ -372,7 +372,7 @@ async function askAssistant(user, question) {
     );
     return {
       status: 'unavailable',
-      message: 'The assistant is not connected yet. Published care requirements remain the guidance Petlov will stand behind.',
+      message: 'The assistant is not connected yet. Published care requirements remain the guidance Loving Hearts Pet will stand behind.',
       guidance,
       animals,
     };
@@ -391,7 +391,7 @@ async function askAssistant(user, question) {
         messages: [
           {
             role: 'system',
-            content: 'You are the Petlov care assistant. Use only the supplied records. Do not diagnose, prescribe, or invent listings. For urgent symptoms, tell the person to contact a veterinarian.',
+            content: 'You are the Loving Hearts Pet care assistant. Use only the supplied records. Do not diagnose, prescribe, or invent listings. For urgent symptoms, tell the person to contact a veterinarian.',
           },
           { role: 'user', content: `${guidance}\nRecords: ${JSON.stringify(animals)}\nQuestion: ${text}` },
         ],

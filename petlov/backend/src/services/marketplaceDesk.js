@@ -80,7 +80,7 @@ async function resolveDispute(actor, disputePublicId, input) {
     await require('./auditService').audit(c,{actorUserId:actor.id,action:'dispute.'+status,entityType:'order_dispute',entityId:disputePublicId,metadata:{status}});
     return {id:disputePublicId,status,owner:row.opened_by};
   });
-  try{await require('./notificationService').notify(null,{userId:result.owner,kind:'support',title:'Dispute updated',body:'Petlov support has recorded a decision on your dispute.',data:{disputeId:disputePublicId}})}catch{}
+  try{await require('./notificationService').notify(null,{userId:result.owner,kind:'support',title:'Dispute updated',body:'Loving Hearts Pet support has recorded a decision on your dispute.',data:{disputeId:disputePublicId}})}catch{}
   return {id:result.id,status:result.status};
 }
 

@@ -72,7 +72,7 @@ async function issueVerification(connection, userId, email, displayName) {
   );
   const delivered = await sendMail({
     to: email,
-    subject: 'Confirm your Petlov email',
+    subject: 'Confirm your Loving Hearts Pet email',
     kind:'email_verification',code,
     text: `Hello ${displayName},\n\nEnter the confirmation code below to verify your email address. It expires in 15 minutes.\n\nIf you did not create an account, you can ignore this email.`,
   });
@@ -153,7 +153,7 @@ async function verifyEmail({ email, code }) {
       `UPDATE users SET status = 'active', email_verified_at = CURRENT_TIMESTAMP(3) WHERE id = ?`,
       [user.id],
     );
-    await notify(connection,{userId:user.id,kind:'welcome',title:'Welcome to Petlov',body:'Your email is confirmed. You can now explore the marketplace, manage purchases and care for your animals from your account.',dedupeKey:'welcome:'+user.public_id});
+    await notify(connection,{userId:user.id,kind:'welcome',title:'Welcome to Loving Hearts Pet',body:'Your email is confirmed. You can now explore the marketplace, manage purchases and care for your animals from your account.',dedupeKey:'welcome:'+user.public_id});
   });
   return { id: user.public_id, status: 'active' };
 }
@@ -207,7 +207,7 @@ async function login({ email, password, totpCode }, context) {
     throw generic;
   }
   if (user.status === 'suspended' || user.status === 'closed') {
-    throw new AppError(403, 'account_unavailable', 'This account cannot sign in. Contact Petlov support if you need help.');
+    throw new AppError(403, 'account_unavailable', 'This account cannot sign in. Contact Loving Hearts Pet support if you need help.');
   }
   if (!user.email_verified_at) {
     const profiles = await query('SELECT display_name FROM user_profiles WHERE user_id = ?', [user.id]);
@@ -361,7 +361,7 @@ async function forgotPassword(email) {
   );
   await sendMail({
     to: users[0].email,
-    subject: 'Reset your Petlov password',
+    subject: 'Reset your Loving Hearts Pet password',
     kind:'password_reset',resetPath:'/reset-password?token='+encodeURIComponent(token),
     text: `Use this link to choose a new password. It expires in 30 minutes.\n\n${env.appUrl}/reset-password?token=${token}\n\nIf you did not ask for this, you can ignore the email.`,
   });
@@ -390,7 +390,7 @@ async function resetPassword({ token, password }) {
       userId: rows[0].user_id,
       kind: 'security_alert',
       title: 'Your password was changed',
-      body: 'Your Petlov password was just changed. If this was not you, contact support.',
+      body: 'Your Loving Hearts Pet password was just changed. If this was not you, contact support.',
       dedupeKey: `password-reset:${rows[0].id}`,
     });
   });
@@ -416,7 +416,7 @@ async function setupMfa(userId, email) {
      ON DUPLICATE KEY UPDATE secret_cipher = VALUES(secret_cipher), confirmed_at = NULL`,
     [userId, encryptString(secret)],
   );
-  const uri = `otpauth://totp/Petlov:${encodeURIComponent(email)}?secret=${secret}&issuer=Petlov`;
+  const uri = `otpauth://totp/Loving%20Hearts%20Pet:${encodeURIComponent(email)}?secret=${secret}&issuer=Loving%20Hearts%20Pet`;
   return { secret, uri };
 }
 
@@ -429,7 +429,7 @@ async function enableMfa(userId, code) {
   }
   await query('UPDATE mfa_credentials SET confirmed_at = CURRENT_TIMESTAMP(3) WHERE user_id = ?', [userId]);
   await query('UPDATE users SET mfa_enabled = 1 WHERE id = ?', [userId]);
-  await notify(null,{userId,kind:'security_alert',title:'Two-factor authentication enabled',body:'Two-factor authentication is now enabled on your Petlov account. If you did not make this change, contact support.'});
+  await notify(null,{userId,kind:'security_alert',title:'Two-factor authentication enabled',body:'Two-factor authentication is now enabled on your Loving Hearts Pet account. If you did not make this change, contact support.'});
   return { enabled: true };
 }
 
